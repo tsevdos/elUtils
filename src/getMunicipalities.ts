@@ -17,8 +17,9 @@ export function getMunicipalities({ locale = "el" }: MunicipalitiesOptions = {})
     getAdministrativeUnits({
       locale,
     }) as readonly Unit[]
-  // oxlint-disable-next-line no-shadow -- destructured field name matches the outer binding
-  ).flatMap(({ municipalities }) => [...municipalities]);
+  )
+    // oxlint-disable-next-line no-shadow -- destructured field name matches the outer binding
+    .flatMap(({ municipalities }) => [...municipalities]);
 
   return deepFreeze(municipalities);
 }
