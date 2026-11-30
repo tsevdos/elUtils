@@ -59,7 +59,9 @@ describe("getGeographicRegions:", () => {
   it("has consistent data between locales (same IDs)", () => {
     const elRegions = getGeographicRegions({ locale: "el" });
     const enRegions = getGeographicRegions({ locale: "en" });
+    // oxlint-disable-next-line unicorn/no-array-sort -- sort a local id list for comparison
     const elIds = elRegions.map((r) => r.id).sort((a, b) => a - b);
+    // oxlint-disable-next-line unicorn/no-array-sort -- sort a local id list for comparison
     const enIds = enRegions.map((r) => r.id).sort((a, b) => a - b);
 
     expect(elIds).toEqual(enIds);
