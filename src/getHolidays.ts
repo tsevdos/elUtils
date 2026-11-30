@@ -104,6 +104,7 @@ export function getHolidays(year: string, options: GetHolidaysOptions = {}): rea
     .filter(({ moveable }) => !moveable)
     .map(({ date, name }) => ({ date: `${year}-${date}`, name }));
   const movableHolidays: Holiday[] = calculateMovableGreekHolidays(y, locale);
+  // oxlint-disable-next-line unicorn/no-array-sort -- sort a newly created array before freezing it
   const holidays = [...nonMovableHolidays, ...movableHolidays].sort((a, b) => a.date.localeCompare(b.date));
 
   return deepFreeze(holidays);
