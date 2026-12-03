@@ -23,11 +23,18 @@ pnpm add @tsevdos/el-utils
 
 To use one of the available utility functions, you just need to import it (example below):
 
+ES modules:
+
 ```js
-// esm
-import { getAdministrativeRegions, getDays, ... } from "@tsevdos/el-utils";
-// cjs
-const { getAdministrativeRegions, getDays, ... } = require("@tsevdos/el-utils");
+import { getAdministrativeRegions, getDays } from "@tsevdos/el-utils";
+
+console.log(getAdministrativeRegions());
+```
+
+CommonJS:
+
+```js
+const { getAdministrativeRegions, getDays } = require("@tsevdos/el-utils");
 
 console.log(getAdministrativeRegions());
 ```
@@ -74,9 +81,12 @@ The library is currently split into the following modules:
 
 - [**`validationUtils`**](https://github.com/tsevdos/elUtils/blob/main/docs/validationUtils.md)
 
-  - [validatePostalCode()](https://github.com/tsevdos/elUtils/blob/main/docs/validationUtils.md#validatePostalCode)
-  - [validateVATNumber()](https://github.com/tsevdos/elUtils/blob/main/docs/validationUtils.md#validateVATNumber)
-  - [validateAMKA()](https://github.com/tsevdos/elUtils/blob/main/docs/validationUtils.md#validateAMKA)
+  - [isValidPostalCode()](https://github.com/tsevdos/elUtils/blob/main/docs/validationUtils.md#isValidPostalCode)
+  - [isValidVATNumber()](https://github.com/tsevdos/elUtils/blob/main/docs/validationUtils.md#isValidVATNumber)
+  - [isValidAMKA()](https://github.com/tsevdos/elUtils/blob/main/docs/validationUtils.md#isValidAMKA)
+  - [validatePostalCode()](https://github.com/tsevdos/elUtils/blob/main/docs/validationUtils.md#validatePostalCode) (deprecated)
+  - [validateVATNumber()](https://github.com/tsevdos/elUtils/blob/main/docs/validationUtils.md#validateVATNumber) (deprecated)
+  - [validateAMKA()](https://github.com/tsevdos/elUtils/blob/main/docs/validationUtils.md#validateAMKA) (deprecated)
   - [isValidMobilePhone()](https://github.com/tsevdos/elUtils/blob/main/docs/validationUtils.md#isValidMobilePhone)
   - [isValidLandlinePhone()](https://github.com/tsevdos/elUtils/blob/main/docs/validationUtils.md#isValidLandlinePhone)
   - [isValidPhone()](https://github.com/tsevdos/elUtils/blob/main/docs/validationUtils.md#isValidPhone)
@@ -91,11 +101,13 @@ The library is currently split into the following modules:
 
 - [**`formatUtils`**](https://github.com/tsevdos/elUtils/blob/main/docs/formatUtils.md)
 
+  - [formatNumber()](https://github.com/tsevdos/elUtils/blob/main/docs/formatUtils.md#formatNumber)
   - [formatWeight()](https://github.com/tsevdos/elUtils/blob/main/docs/formatUtils.md#formatWeight)
 
 - [**`languageUtils`**](https://github.com/tsevdos/elUtils/blob/main/docs/languageUtils.md)
 
-  - [convertsGreekTextToComparableUpperCase()](https://github.com/tsevdos/elUtils/blob/main/docs/languageUtils.md#convertsGreekTextToComparableUpperCase)
+  - [normalizeAndUppercaseGreekString()](https://github.com/tsevdos/elUtils/blob/main/docs/languageUtils.md#normalizeAndUppercaseGreekString)
+  - [convertsGreekTextToComparableUpperCase()](https://github.com/tsevdos/elUtils/blob/main/docs/languageUtils.md#convertsGreekTextToComparableUpperCase) (deprecated)
   - [compareGreekStrings()](https://github.com/tsevdos/elUtils/blob/main/docs/languageUtils.md#compareGreekStrings)
 
 ## Contribute

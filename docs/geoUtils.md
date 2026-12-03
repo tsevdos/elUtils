@@ -44,7 +44,7 @@ const cities = getCities().map((city) => ({
 
 ## Regions explanation
 
-The geoUtils functions are the most data-rich functions of the package. They can provide various geo located data, so please first take a quick look on the available type of data. The 3 major categories you can get geographic data from are the below:
+The geoUtils functions provide several kinds of geographic data:
 
 1. [**Administrative regions (περιφέρειες) of Greece**](#administrative-regions). Use these functions if you want to work with the current administrative regions and their sub-divisions.
 2. [**Geographic regions of Greece**](#geographic-regions). Use these functions to get the geographic regions.
@@ -63,44 +63,32 @@ In a nutshel you can find the below data (available both greek and english langu
 - 74 regional units of Greece (75 including the Mount Athos)
 - 332 municipalities
 
-Each region, regional unit and municipality will have the below `schema`. Keep in mind that you can select the data to the level you need (regions, regional units, and municipalities).
+The following illustrative structure shows one region, one unit and one municipality. You can select the nesting level you need:
 
 ```js
- {
-    // region
-    "id": 2,
-    "iso31662": "GR-B",
-    "name": "Central Macedonia",
-    "seat": "Thessaloniki",
-    "units": [
-      // regional unit
-      {
-        "id": 13,
-        "name": "Chalkidiki",
-        "seat": "Polygyros",
-        "region": {
-          "id": 2,
-          "iso31662": "GR-B"
+const region = {
+  id: 2,
+  iso31662: "GR-B",
+  name: "Central Macedonia",
+  seat: "Thessaloniki",
+  units: [
+    {
+      id: 13,
+      name: "Chalkidiki",
+      seat: "Polygyros",
+      region: { id: 2, iso31662: "GR-B" },
+      carPlatesPattern: ["XK*", "MA*"],
+      municipalities: [
+        {
+          id: 59,
+          name: "Kassandra",
+          seat: "Kassandreia",
+          regionAndUnit: { regionId: 2, regionIso31662: "GR-B", unitId: 13 },
         },
-        "carPlatesPattern": ["XK*", "MA*"],
-        "municipalities": [
-          // municipality
-          {
-            "id": 59,
-            "name": "Kassandra",
-            "seat": "Kassandreia",
-            "regionAndUnit": {
-              "regionId": 2,
-              "regionIso31662": "GR-B",
-              "unitId": 13
-            }
-          },
-          ...
-        ],
-        ...
-      }
-    ]
-  },
+      ],
+    },
+  ],
+};
 ```
 
 The functions dealing with the administrative regions (περιφέρειες) are listed below:
@@ -116,21 +104,21 @@ The functions dealing with the administrative regions (περιφέρειες) a
 
 Currently we have included 51 cities in total. The `relations` property links the old prefectures system and the current [**Kallikratis Programme**](https://en.wikipedia.org/wiki/Kallikratis_Programme).
 
-Each city has the below `schema`.
+Each city has the following structure:
 
 ```js
- {
-    "id": 1,
-    "name": "Athens",
-    "coordinates": [23.726247807017884, 37.97521056577561],
-    "relations": {
-      "regionId": 9,
-      "regionIso31662": "GR-I",
-      "unitId": 42,
-      "municipalityId": 193,
-      "prefectureId": 1
-    }
-  }
+const city = {
+  id: 1,
+  name: "Athens",
+  coordinates: [23.726247807017884, 37.97521056577561],
+  relations: {
+    regionId: 9,
+    regionIso31662: "GR-I",
+    unitId: 42,
+    municipalityId: 193,
+    prefectureId: 1,
+  },
+};
 ```
 
 The functions dealing with the cities are listed below:
@@ -144,20 +132,15 @@ The functions dealing with the cities are listed below:
 
 The geographic regions, separates Greece in 9 regions.
 
-Each region has the below `schema`.
+Each region has the following structure:
 
 ```js
- {
-    "id": 1,
-    "name": "Epirus",
-    "seat": "Ioannina",
-    "administrativeRegions": [
-      {
-        "id": 4,
-        "iso31662": "GR-D"
-      }
-    ]
-  }
+const geographicRegion = {
+  id: 1,
+  name: "Epirus",
+  seat: "Ioannina",
+  administrativeRegions: [{ id: 4, iso31662: "GR-D" }],
+};
 ```
 
 The functions dealing with the geographic regions are listed below:
@@ -169,10 +152,10 @@ The functions dealing with the geographic regions are listed below:
 
 Before [**Kallikratis reform**](https://en.wikipedia.org/wiki/Kallikratis_Programme), which entered into force on 1 January 2011, prefectures were the main administrative division. Prefectures were dividing Greece in 54 units (55 including Mount Athos). Keep in mind that "Attica" was a huge / big "prefecture" (υπερ-νομαρχία) that consistent from 4 independent prefectures ("Athens Prefecture" / "Νομός Αθηνών", "East Attica" / "Νομός Ανατολικής Αττικής", "West Attica" / "Νομός Δυτικής Αττικής" and "Piraeus" / "Νομός Πειραιά").
 
-Each prefecture has the below `schema`.
+Each prefecture has the following structure:
 
 ```js
-{
+const prefecture = {
   "id": 49,
   "name": "Aetolia-Acarnania",
   "seat": "Messolonghi",
@@ -181,7 +164,7 @@ Each prefecture has the below `schema`.
     "regionIso31662": "GR-G",
     "unitId": 32
   }
-},
+};
 ```
 
 The functions dealing with the prefectures are listed below:
@@ -208,13 +191,13 @@ The functions dealing with postal codes is listed below:
 
 **Parameters:**
 
-**options**: An object specifying the options for retrieval.
+**`options`** (optional): An object specifying the options for retrieval.
 
 - **`locale`** (optional, default: "el"): The locale for the administrative regions data ("el" for Greek, "en" for English).
 - **`includeMountAthos`** (optional, default: false): Whether to include Mount Athos region.
 - **`level`** (optional, default: "municipality"): The level of detail to retrieve ("region", "unit", or "municipality").
 
-**`Return Type`**: Array of `Region` objects.
+**Return Type**: A readonly array of regions. At `"region"` level, regions omit `units`; at `"unit"` level, units omit `municipalities`.
 
 **Example:**
 
@@ -240,12 +223,12 @@ const regionsEN = getAdministrativeRegions({
 
 **`options`**: An object specifying the options for retrieval.
 
-- **`id`**: The ID of the administrative region.
+- **`id`** (`number`): The ID of the administrative region.
 - **`locale`** (optional, default: "el"): The locale for the administrative region data ("el" for Greek, "en" for English).
 - **`includeMountAthos`** (optional, default: false): Whether to include Mount Athos region.
 - **`level`** (optional, default: "municipality"): The level of detail to retrieve ("region", "unit", or "municipality").
 
-**`Return Type`**: A `Region` object.
+**Return Type**: A region, with nesting determined by `level` as described under [getAdministrativeRegions()](#getAdministrativeRegions), or `undefined` if not found.
 
 **Example:**
 
@@ -271,12 +254,12 @@ const regionEN = getAdministrativeRegionById({
 
 **`options`**: An object specifying the options for retrieval.
 
-- **`isocode`**: The ISO code (ISO_3166-2) of the administrative region.
+- **`isocode`** (`string`): The ISO code (ISO 3166-2) of the administrative region.
 - **`locale`** (optional, default: "el"): The locale for the administrative region data ("el" for Greek, "en" for English).
 - **`includeMountAthos`** (optional, default: false): Whether to include Mount Athos region.
 - **`level`** (optional, default: "municipality"): The level of detail to retrieve ("region", "unit", or "municipality").
 
-**`Return Type`**: A `Region` object.
+**Return Type**: A region, with nesting determined by `level` as described under [getAdministrativeRegions()](#getAdministrativeRegions), or `undefined` if not found.
 
 > On this [**table**](https://en.wikipedia.org/wiki/ISO_316-2:GR) you can find **ALL** the available `ISO_3166-2` region codes.
 
@@ -285,7 +268,7 @@ const regionEN = getAdministrativeRegionById({
 ```javascript
 // Get region by ISO code in Greek (default)
 const region = getAdministrativeRegionByIsoCode({ isocode: "GR-A" });
-// Returns: { id: 1, name: "Ανατολική Μακεδονία και Θράκη", ... }
+// Returns the region with id 1.
 
 // Get region by ISO code in English with municipalities
 const regionEN = getAdministrativeRegionByIsoCode({
@@ -293,7 +276,7 @@ const regionEN = getAdministrativeRegionByIsoCode({
   locale: "en",
   level: "municipality",
 });
-// Returns: { id: 1, name: "East Macedonia and Thrace", ... }
+// Returns the region with id 1 in English.
 ```
 
 ---
@@ -304,20 +287,20 @@ const regionEN = getAdministrativeRegionByIsoCode({
 
 **Parameters:**
 
-**`options`**: An object specifying the options for retrieval.
+**`options`** (optional): An object specifying the options for retrieval.
 
 - **`locale`** (optional, default: "el"): The locale for the administrative units data ("el" for Greek, "en" for English).
 - **`includeMountAthos`** (optional, default: false): Whether to include Mount Athos region.
 - **`level`** (optional, default: "municipality"): The level of detail to retrieve ("unit" or "municipality").
 
-**`Return Type`**: Array of `Unit` objects.
+**Return Type**: A readonly array of units. At `"unit"` level, units omit `municipalities`.
 
 **Example:**
 
 ```javascript
 // Get all units in Greek (default)
 const units = getAdministrativeUnits();
-// Returns: [{ id: 1, name: "Δράμα", ... }]
+// Returns: [{ id: 1, name: "Δράμας", ... }]
 
 // Get units in English without Mount Athos
 const unitsEN = getAdministrativeUnits({
@@ -338,19 +321,19 @@ const unitsEN = getAdministrativeUnits({
 
 **`options`**: An object specifying the options for retrieval.
 
-- **`id`**: The ID of the administrative unit.
+- **`id`** (`number`): The ID of the administrative unit.
 - **`locale`** (optional, default: "el"): The locale for the administrative unit data ("el" for Greek, "en" for English).
 - **`includeMountAthos`** (optional, default: false): Whether to include Mount Athos region.
 - **`level`** (optional, default: "municipality"): The level of detail to retrieve ("unit" or "municipality").
 
-**Return Type**: A `Unit` object.
+**Return Type**: A unit, with nesting determined by `level`, or `undefined` if not found.
 
 **Example:**
 
 ```javascript
 // Get unit by id in Greek (default)
 const unit = getAdministrativeUnitById({ id: 13 });
-// Returns: { id: 13, name: "Χαλκιδική", ... }
+// Returns the Chalkidiki regional unit in Greek.
 
 // Get unit in English with municipalities
 const unitEN = getAdministrativeUnitById({
@@ -369,22 +352,22 @@ const unitEN = getAdministrativeUnitById({
 
 **Parameters:**
 
-**`options`**: An object specifying the options for retrieval.
+**`options`** (optional): An object specifying the options for retrieval.
 
 - **`locale`** (optional, default: "el"): The locale for the municipality data ("el" for Greek, "en" for English).
 
-**Return Type**: Array of `Municipality` objects.
+**Return Type**: A readonly array of `Municipality` objects. Mount Athos is not included.
 
 **Example:**
 
 ```javascript
 // Get all municipalities in Greek (default)
 const municipalities = getMunicipalities();
-// Returns: [{ id: 1, name: "Αβδήρων", ... }]
+// Returns municipalities in Greek.
 
 // Get municipalities in English
 const municipalitiesEN = getMunicipalities({ locale: "en" });
-// Returns: [{ id: 1, name: "Avdira", ... }]
+// Returns municipalities in English.
 ```
 
 ---
@@ -395,11 +378,11 @@ const municipalitiesEN = getMunicipalities({ locale: "en" });
 
 **Parameters:**
 
-**`options`**: An object specifying the options for retrieval.
+**`options`** (optional): An object specifying the options for retrieval.
 
 - **`locale`** (optional, default: "el"): The locale for the city data ("el" for Greek, "en" for English).
 
-**Return Type**: Array of `City` objects.
+**Return Type**: A readonly array of `City` objects.
 
 **Example:**
 
@@ -423,21 +406,23 @@ const citiesEN = getCities({ locale: "en" });
 
 **`options`**: An object specifying the options for retrieval.
 
-- **`searchTerm`**: The searchTerm with which we search through cities data.
+- **`searchTerm`** (`string`, required): The substring to find in city names.
 - **`locale`** (optional, default: "el"): The locale for the city data ("el" for Greek, "en" for English).
 
-**Return Type**: Array of `City` objects or null if nothing matches.
+Greek searches ignore accents and selected punctuation; English searches are case-insensitive. An empty term matches all cities.
+
+**Return Type**: A readonly array of `City` objects, or `null` if nothing matches.
 
 **Example:**
 
 ```javascript
 // Search cities in Greek (default)
 const cities = searchCityByName({ searchTerm: "Αθήνα" });
-// Returns: [{ id: 1, name: "Αθήνα", coordinates: [23.72, 37.97], ... }]
+// Returns matching Greek city names.
 
 // Search cities in English
 const citiesEN = searchCityByName({ searchTerm: "Athens", locale: "en" });
-// Returns: [{ id: 1, name: "Athens", coordinates: [23.72, 37.97], ... }]
+// Returns matching English city names.
 ```
 
 ---
@@ -450,53 +435,53 @@ const citiesEN = searchCityByName({ searchTerm: "Athens", locale: "en" });
 
 **`options`**: An object specifying the options for retrieval.
 
-- **`id`**: The ID of the city.
+- **`id`** (`number`): The ID of the city.
 - **`locale`** (optional, default: "el"): The locale for the city data ("el" for Greek, "en" for English).
 
-**Return Type**: A `City` object.
+**Return Type**: A `City` object, or `undefined` if not found.
 
 **Example:**
 
 ```javascript
 // Get city by id in Greek (default)
 const city = getCityById({ id: 1 });
-// Returns: { id: 1, name: "Αθήνα", coordinates: [23.72, 37.97], ... }
+// Returns Athens in Greek.
 
 // Get city in English
 const cityEN = getCityById({ id: 1, locale: "en" });
-// Returns: { id: 1, name: "Athens", coordinates: [23.72, 37.97], ... }
+// Returns Athens in English.
 ```
 
 ---
 
 ### getCityAdministrativeDivision()<a id='getCityAdministrativeDivision'></a>
 
-**Description**: Retrieves city relations by its ID and entity.
+**Description**: Retrieves the requested administrative division associated with a city.
 
 **Parameters:**
 
 **`options`**: An object specifying the options for retrieval.
 
-- **`id`**: The ID of the city.
+- **`cityId`** (`number`): The ID of the city.
 - **`locale`** (optional, default: "el"): The locale for the city data ("el" for Greek, "en" for English).
-- **`entity`**: The entity for the city relations data ("region" or "unit" or "municipality" or "prefecture").
+- **`entity`** (`"region" | "unit" | "prefecture"`): The division to retrieve.
 
-**Return Type**: A `Region | Unit | Municipality | Prefecture` object.
+**Return Type**: A region without units, a unit without municipalities, or a prefecture; `undefined` if the city or division is not found.
 
 **Example:**
 
 ```javascript
 // Get city's region data in Greek (default)
-const cityRegion = getCityAdministrativeDivision({ id: 1, entity: "region" });
-// Returns: { id: 9, name: "Αττική", ... }
+const cityRegion = getCityAdministrativeDivision({ cityId: 1, entity: "region" });
+// Returns the region of Attica.
 
-// Get city's municipality data in English
-const cityMunicipalityEN = getCityAdministrativeDivision({
-  id: 1,
+// Get the city's regional unit in English
+const cityUnitEN = getCityAdministrativeDivision({
+  cityId: 1,
   locale: "en",
-  entity: "municipality",
+  entity: "unit",
 });
-// Returns: { id: 193, name: "Athens", ... }
+// Returns the Central Athens regional unit.
 ```
 
 ---
@@ -507,11 +492,11 @@ const cityMunicipalityEN = getCityAdministrativeDivision({
 
 **Parameters:**
 
-**`options`**: An object specifying the options for retrieval.
+**`options`** (optional): An object specifying the options for retrieval.
 
 - **`locale`** (optional, default: "el"): The locale for the geographic regions data ("el" for Greek, "en" for English).
 
-**Return Type**: Array of `GeographicRegion` objects.
+**Return Type**: A readonly array of `GeographicRegion` objects.
 
 **Example:**
 
@@ -535,10 +520,10 @@ const regionsEN = getGeographicRegions({ locale: "en" });
 
 **`options`**: An object specifying the options for retrieval.
 
-- **`id`**: The ID of the geographic region.
+- **`id`** (`number`): The ID of the geographic region.
 - **`locale`** (optional, default: "el"): The locale for the geographic region data ("el" for Greek, "en" for English).
 
-**Return Type**: A `GeographicRegion` object.
+**Return Type**: A `GeographicRegion` object, or `undefined` if not found.
 
 **Example:**
 
@@ -560,26 +545,26 @@ const regionEN = getGeographicRegionById({ id: 1, locale: "en" });
 
 **Parameters:**
 
-**`options`**: An object specifying the options for retrieval.
+**`options`** (optional): An object specifying the options for retrieval.
 
 - **`locale`** (optional, default: "el"): The locale for the prefectures data ("el" for Greek, "en" for English).
 - **`includeMountAthos`** (optional, default: false): Whether to include Mount Athos prefecture.
 
-**Return Type**: Array of `Prefecture` objects.
+**Return Type**: A readonly array of `Prefecture` objects.
 
 **Example:**
 
 ```javascript
 // Get all prefectures in Greek (default)
 const prefectures = getPrefectures();
-// Returns: [{ id: 1, name: "Αθηνών", ... }]
+// Returns the prefectures in Greek.
 
 // Get prefectures in English including Mount Athos
 const prefecturesEN = getPrefectures({
   locale: "en",
   includeMountAthos: true,
 });
-// Returns: [{ id: 1, name: "Athens", ... }]
+// Returns the prefectures in English.
 ```
 
 ---
@@ -592,22 +577,22 @@ const prefecturesEN = getPrefectures({
 
 **`options`**: An object specifying the options for retrieval.
 
-- **`id`**: The ID of the prefecture.
+- **`id`** (`number`): The ID of the prefecture.
 - **`locale`** (optional, default: "el"): The locale for the prefecture data ("el" for Greek, "en" for English).
 - **`includeMountAthos`** (optional, default: false): Whether to include Mount Athos prefecture.
 
-**Return Type**: A `Prefecture` object.
+**Return Type**: A `Prefecture` object, or `undefined` if not found.
 
 **Example:**
 
 ```javascript
 // Get prefecture by id in Greek (default)
 const prefecture = getPrefectureById({ id: 1 });
-// Returns: { id: 1, name: "Αθηνών", ... }
+// Returns the Athens prefecture in Greek.
 
 // Get prefecture in English
 const prefectureEN = getPrefectureById({ id: 1, locale: "en" });
-// Returns: { id: 1, name: "Athens", ... }
+// Returns the Athens prefecture in English.
 ```
 
 ---
@@ -620,14 +605,14 @@ const prefectureEN = getPrefectureById({ id: 1, locale: "en" });
 
 none
 
-**Return Type**: An array of strings.
+**Return Type**: A readonly array of postal-code strings.
 
 **Example:**
 
 ```javascript
 // Get all postal codes
 const postalCodes = getAllPostalCodes();
-// Returns: ["10431", "10432", "10433", ...]
+// Returns the postal-code strings in the dataset.
 ```
 
 ---
@@ -638,21 +623,21 @@ const postalCodes = getAllPostalCodes();
 
 **Parameters:**
 
-**`postalCode`**: The postal code to search for.
+**`postalCode`** (`string`): The postal code to search for.
 
 **`options`** (optional): An object specifying additional options for retrieval.
 
 - **`locale`** (default: "el"): The locale for the retrieved entity.
 - **`entity`** (default: "prefecture"): The type of entity to retrieve ("prefecture", "region", or "unit").
 
-**Return Type**: The corresponding geographic entity (`Prefecture`, `Region`, or `Unit`) or undefined if not found.
+**Return Type**: The corresponding `Prefecture`, region without units, or unit without municipalities; `undefined` if not found.
 
 **Example:**
 
 ```javascript
 // Find prefecture by postal code in Greek (default)
 const result = findByPostalCode("10432");
-// Returns: { id: 1, name: "Αθηνών", ... }
+// Returns the matching prefecture.
 
 // Find region by postal code in English
 const resultEN = findByPostalCode("10432", { locale: "en", entity: "region" });
@@ -671,18 +656,18 @@ const resultEN = findByPostalCode("10432", { locale: "en", entity: "region" });
 
 - **`locale`** (default: "el"): The locale for the retrieved tax offices.
 
-**Return Type**: An array of `TaxOffice` objects.
+**Return Type**: A readonly array of `TaxOffice` objects.
 
 **Example:**
 
 ```javascript
 // Get all tax offices in Greek (default)
 const taxOffices = getAllTaxOffices();
-// Returns: [{ id: "1101", name: "Δ.Ο.Υ. Α' Αθηνών", ... }]
+// Returns tax offices in Greek.
 
 // Get all tax offices in English
 const taxOfficesEN = getAllTaxOffices({ locale: "en" });
-// Returns: [{ id: "1101", name: "Athens A' Tax Office", ... }]
+// Returns tax offices in English.
 ```
 
 ---
@@ -695,7 +680,7 @@ const taxOfficesEN = getAllTaxOffices({ locale: "en" });
 
 **`options`** (required): An object specifying options for retrieval.
 
-- **`id`** (required): The ID of the tax office to retrieve.
+- **`id`** (`number`, required): The ID of the tax office to retrieve.
 - **`locale`** (default: "el"): The locale for the retrieved tax office.
 
 **Return Type**: The `TaxOffice` object corresponding to the given ID, or undefined if not found.
@@ -704,12 +689,12 @@ const taxOfficesEN = getAllTaxOffices({ locale: "en" });
 
 ```javascript
 // Get tax office by id in Greek (default)
-const taxOffice = getTaxOfficeById({ id: "1101" });
-// Returns: { id: "1101", name: "Δ.Ο.Υ. Α' Αθηνών", ... }
+const taxOffice = getTaxOfficeById({ id: 1 });
+// Returns the Xanthi tax office in Greek.
 
 // Get tax office in English
-const taxOfficeEN = getTaxOfficeById({ id: "1101", locale: "en" });
-// Returns: { id: "1101", name: "Athens A' Tax Office", ... }
+const taxOfficeEN = getTaxOfficeById({ id: 1, locale: "en" });
+// Returns the Xanthi tax office in English.
 ```
 
 ---
@@ -722,21 +707,19 @@ const taxOfficeEN = getTaxOfficeById({ id: "1101", locale: "en" });
 
 **`options`** (required): An object specifying options for retrieval.
 
-- **`regionId`** (required): The region ID to match.
+- **`id`** (`number`, required): The region ID to match.
 - **`locale`** (default: "el"): The locale for the retrieved tax offices.
 
-**Return Type**: An array of `TaxOffice` objects that match the given region ID.
+**Return Type**: A readonly array of matching `TaxOffice` objects, empty if none match.
 
 **Example:**
 
 ```javascript
 // Get tax offices by region id in Greek (default)
-const taxOffices = getTaxOfficesByRegionId({ regionId: 9 });
-// Returns: [{ id: "1101", name: "Δ.Ο.Υ. Α' Αθηνών", ... }, ...]
+const taxOffices = getTaxOfficesByRegionId({ id: 9 });
 
 // Get tax offices in English
-const taxOfficesEN = getTaxOfficesByRegionId({ regionId: 9, locale: "en" });
-// Returns: [{ id: "1101", name: "Athens A' Tax Office", ... }, ...]
+const taxOfficesEN = getTaxOfficesByRegionId({ id: 9, locale: "en" });
 ```
 
 ---
@@ -749,21 +732,19 @@ const taxOfficesEN = getTaxOfficesByRegionId({ regionId: 9, locale: "en" });
 
 **`options`** (required): An object specifying options for retrieval.
 
-- **`unitId`** (required): The unit ID to match.
+- **`id`** (`number`, required): The unit ID to match.
 - **`locale`** (default: "el"): The locale for the retrieved tax offices.
 
-**Return Type**: An array of `TaxOffice` objects that match the given unit ID.
+**Return Type**: A readonly array of matching `TaxOffice` objects, empty if none match.
 
 **Example:**
 
 ```javascript
 // Get tax offices by unit id in Greek (default)
-const taxOffices = getTaxOfficesByUnitId({ unitId: 42 });
-// Returns: [{ id: "1101", name: "Δ.Ο.Υ. Α' Αθηνών", ... }, ...]
+const taxOffices = getTaxOfficesByUnitId({ id: 42 });
 
 // Get tax offices in English
-const taxOfficesEN = getTaxOfficesByUnitId({ unitId: 42, locale: "en" });
-// Returns: [{ id: "1101", name: "Athens A' Tax Office", ... }, ...]
+const taxOfficesEN = getTaxOfficesByUnitId({ id: 42, locale: "en" });
 ```
 
 ---
@@ -776,24 +757,22 @@ const taxOfficesEN = getTaxOfficesByUnitId({ unitId: 42, locale: "en" });
 
 **`options`** (required): An object specifying options for retrieval.
 
-- **`municipalityId`** (required): The municipality ID to match.
+- **`id`** (`number`, required): The municipality ID to match.
 - **`locale`** (default: "el"): The locale for the retrieved tax offices.
 
-**Return Type**: An array of `TaxOffice` objects that match the given municipality ID.
+**Return Type**: A readonly array of matching `TaxOffice` objects, empty if none match.
 
 **Example:**
 
 ```javascript
 // Get tax offices by municipality id in Greek (default)
-const taxOffices = getTaxOfficesByMunicipalityId({ municipalityId: 193 });
-// Returns: [{ id: "1101", name: "Δ.Ο.Υ. Α' Αθηνών", ... }, ...]
+const taxOffices = getTaxOfficesByMunicipalityId({ id: 193 });
 
 // Get tax offices in English
 const taxOfficesEN = getTaxOfficesByMunicipalityId({
-  municipalityId: 193,
+  id: 193,
   locale: "en",
 });
-// Returns: [{ id: "1101", name: "Athens A' Tax Office", ... }, ...]
 ```
 
 ---
@@ -806,24 +785,22 @@ const taxOfficesEN = getTaxOfficesByMunicipalityId({
 
 **`options`** (required): An object specifying options for retrieval.
 
-- **`postalCode`** (required): The postal code to match.
+- **`postalCode`** (`number`, required): The postal code to match. Unlike `findByPostalCode`, this function takes a number.
 - **`locale`** (default: "el"): The locale for the retrieved tax offices.
 
-**Return Type**: An array of `TaxOffice` objects that match the given postal code.
+**Return Type**: A readonly array of matching `TaxOffice` objects, empty if none match.
 
 **Example:**
 
 ```javascript
 // Get tax offices for postal code in Greek (default)
-const taxOffices = getTaxOfficesByPostalCode({ postalCode: "10432" });
-// Returns: [{ id: "1101", name: "Δ.Ο.Υ. Α' Αθηνών", ... }]
+const taxOffices = getTaxOfficesByPostalCode({ postalCode: 11526 });
 
 // Get tax offices in English
 const taxOfficesEN = getTaxOfficesByPostalCode({
-  postalCode: "10432",
+  postalCode: 11526,
   locale: "en",
 });
-// Returns: [{ id: "1101", name: "Athens A' Tax Office", ... }]
 ```
 
 ---
@@ -834,26 +811,26 @@ const taxOfficesEN = getTaxOfficesByPostalCode({
 
 **Parameters:**
 
-**`options`** (optional): An object specifying options for retrieval.
+**`options`** (required): An object specifying options for retrieval.
 
-- **`searchTerm`** (optional): The search term to match.
+- **`searchTerm`** (`string`, required): The substring to match in tax office names.
 - **`locale`** (default: "el"): The locale for the retrieved tax offices.
 
-**Return Type**: An array of `TaxOffice` objects that match the given search term, or an empty array if nothing matches.
+Searches use Greek text normalization (including case-insensitive comparison). A blank or whitespace-only term returns an empty array.
+
+**Return Type**: A readonly array of matching `TaxOffice` objects, or an empty array if nothing matches.
 
 **Example:**
 
 ```javascript
 // Search tax offices in Greek (default)
 const results = searchTaxOffice({ searchTerm: "Αθηνών" });
-// Returns: [{ id: "1101", name: "Δ.Ο.Υ. Α' Αθηνών", ... }]
 
 // Search in English
 const resultsEN = searchTaxOffice({
   searchTerm: "Athens",
   locale: "en",
 });
-// Returns: [{ id: "1101", name: "Athens A' Tax Office", ... }]
 ```
 
 ---
@@ -868,7 +845,7 @@ const resultsEN = searchTaxOffice({
 
 - **`locale`** (default: "el"): The locale of the countries to return. Possible values: "el" | "en"
 
-**Return Type**: An array of country objects containing details like name, ISO codes, etc.
+**Return Type**: A readonly array of `Country` objects containing names, ISO codes and other details.
 
 **Example:**
 
@@ -890,21 +867,23 @@ const countriesEN = getCountries({ locale: "en" });
 
 **`options`** (required): An object containing:
 
-- **`searchTerm`** (required): The term to search for in country names.
+- **`searchTerm`** (`string`, required): The term to search for in country names.
 - **`locale`** (optional, default: "el"): The locale for the country data ("el" for Greek, "en" for English).
 
-**Return Type**: Array of `Country` objects that match the search term, or null if no matches are found.
+Greek searches ignore accents and selected punctuation; English searches are case-insensitive. An empty term matches all countries.
+
+**Return Type**: A readonly array of matching `Country` objects, or `null` if no matches are found.
 
 **Example:**
 
 ```javascript
 // Search countries in Greek (default)
 const countries = searchCountryByName({ searchTerm: "Ελλάδα" });
-// Returns: [{ id: "GR", name: "Ελλάδα", completeName: "Ελληνική Δημοκρατία", ... }]
+// Returns Greece in Greek.
 
 // Search countries in English
 const countriesEN = searchCountryByName({ searchTerm: "Greece", locale: "en" });
-// Returns: [{ id: "GR", name: "Greece", completeName: "Hellenic Republic", ... }]
+// Returns Greece in English.
 ```
 
 ---
@@ -918,21 +897,23 @@ const countriesEN = searchCountryByName({ searchTerm: "Greece", locale: "en" });
 **`options`** (required): An object containing:
 
 - **`type`** (required): The type of identifier to use. One of:
-  - "id": Country ID
+  - "id": Country ID (for example, `"300"` for Greece)
   - "iso31661-a2": ISO 3166-1 alpha-2 code
   - "iso31661-a3": ISO 3166-1 alpha-3 code
   - "tld": Top Level Domain
-- **`value`** (required): The value to search for (e.g., "GR" for Greece)
+- **`value`** (`string`, required): The value to search for (e.g., `"GR"` for Greece's alpha-2 code).
 - **`locale`** (optional, default: "el"): The locale for the country data ("el" for Greek, "en" for English)
 
-**Return Type**: A `Country` object or null if not found.
+The identifier is matched exactly, including case.
+
+**Return Type**: A `Country` object or `null` if not found.
 
 **Example:**
 
 ```javascript
 // Get country by ISO alpha-2 code in Greek (default)
 const country = getCountry({ type: "iso31661-a2", value: "GR" });
-// Returns: { id: "GR", name: "Ελλάδα", ... }
+// Returns Greece in Greek.
 
 // Get country by ISO alpha-3 code in English
 const countryEN = getCountry({
@@ -940,9 +921,9 @@ const countryEN = getCountry({
   value: "GRC",
   locale: "en",
 });
-// Returns: { id: "GR", name: "Greece", ... }
+// Returns Greece in English.
 
 // Get country by TLD
 const countryByTLD = getCountry({ type: "tld", value: ".gr" });
-// Returns: { id: "GR", name: "Ελλάδα", ... }
+// Returns Greece in Greek.
 ```
