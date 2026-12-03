@@ -60,7 +60,7 @@ isValidVATNumber("000000000"); // false
 
 ### isValidAMKA()<a id='isValidAMKA'></a>
 
-Checks an AMKA for eleven digits, a valid encoded date of birth and a valid Luhn checksum. An all-zero value is rejected.
+Checks an AMKA for eleven digits, an encoded date and a valid Luhn checksum. An all-zero value is rejected. The date check interprets the two-digit year as 1900–1999, so dates such as 29 February 2000 are rejected even though they are valid birth dates.
 
 **Parameter**: `amka` (`string | number`) — the AMKA number. Use a string to preserve leading zeros.
 
