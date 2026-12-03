@@ -1,26 +1,53 @@
 # FormatUtils
 
-> The **`formatUtils`** module provides functions for formating data such as weight, speed, time, price, numbers, dates etc.
+The `formatUtils` API formats numbers and weights.
 
 ## Table of Contents
 
+- [**formatNumber()**](#formatNumber)
 - [**formatWeight()**](#formatWeight)
+
+---
+
+### formatNumber()<a id='formatNumber'></a>
+
+Formats a number using [`Intl.NumberFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat).
+
+**Parameters:**
+
+- **`value`** (`number | bigint`): The number to format.
+- **`options`** (optional): An `Intl.NumberFormatOptions` object with an additional `locale` property.
+  - **`locale`** (`string | string[]`, default: `"el-GR"`): A locale or ordered list of locale fallbacks.
+  - All other options are passed to `Intl.NumberFormat`, including `style`, `currency` and `maximumFractionDigits`.
+
+**Return Type**: `string`. Invalid locales or options can throw errors from `Intl.NumberFormat`.
+
+```js
+formatNumber(1234567.89); // "1.234.567,89"
+formatNumber(1234.56, { locale: "en-US", style: "currency", currency: "USD" }); // "$1,234.56"
+```
 
 ---
 
 ### formatWeight()<a id='formatWeight'></a>
 
-**Description**: Given a type of weight and a value it returns a string that appends the SI symbol and handles the plural/single state.
+Formats a weight value with a localized unit name or symbol.
 
 **Parameters:**
 
-**`value`**: The weight value as a number
+- **`value`** (`number`): The weight value.
+- **`options`** (optional):
+  - **`type`** (default: `"pound"`): One of `"pound"`, `"centigram"`, `"carat"`, `"dram"`, `"gram"`, `"grain"`, `"hectogram"`, `"kilogram"`, `"kilonewton"`, `"milligram"`, `"nanogram"`, `"ounce"` or `"ton"`.
+  - **`locale`** (`"el" | "en"`, default: `"el"`): The unit's language.
+  - **`format`** (`"full" | "short"`, default: `"full"`): The full unit name or short symbol.
+  - **`withInternational`** (`boolean`, default: `false`): Append the international symbol in parentheses. This option is not allowed with `"short"` format.
 
-**`options`**: An object specifying formating options.
+Full format uses the singular unit name only when `value` is exactly `1`; otherwise it uses the plural.
 
-- **`type`**: The type of weight(e.g. pounds, centigrams, kilograms etc.) you want to format.
-- **`locale`** (optional, default: "el"): The locale for the type of weight("el" for Greek, "en" for English).
-- **`format`** (optional, default: "full"): Makes the weight text short(e.g. p) or full(e.g. pound).
-- **`withInternational`** (optional): Appends the International System of Units(SI) symbol at the end(e.g. 2 pounds (lb)).
+**Return Type**: `string`.
 
-**Return Type**: A string.
+```js
+formatWeight(1, { type: "kilogram", locale: "en" }); // "1 kilogram"
+formatWeight(2, { type: "kilogram", locale: "en", withInternational: true }); // "2 kilograms (kg)"
+formatWeight(2, { type: "kilogram", format: "short" }); // "2 kg"
+```
