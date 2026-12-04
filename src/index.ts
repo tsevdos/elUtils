@@ -48,7 +48,7 @@ export { isValidMobilePhone } from "./isValidMobilePhone";
 export { isValidLandlinePhone } from "./isValidLandlinePhone";
 export { isValidPhone } from "./isValidPhone";
 // Format utilities
-export { formatNumber } from "./formatNumber";
+export { formatNumber } from "./formatNumber"; // @deprecated Use the official {@link Intl.NumberFormat} instead. This function will be removed in a future version.
 export { formatWeight } from "./formatWeight";
 // Language utilities
 export {
