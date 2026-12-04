@@ -1,5 +1,15 @@
 # @tsevdos/el-utils
 
+## 0.14.0
+
+### Minor Changes
+
+- [#157](https://github.com/tsevdos/elUtils/pull/157) [`6e14f7a`](https://github.com/tsevdos/elUtils/commit/6e14f7ad4af7e412433fef7f46996fa0ae8d5dda) Thanks [@tsevdos](https://github.com/tsevdos)! - - make the lib tree-shakable
+  - all functions return immutable data
+  - update dependencies
+
+- [#131](https://github.com/tsevdos/elUtils/pull/131) [`1aedcc4`](https://github.com/tsevdos/elUtils/commit/1aedcc471ddb0bcfc6620becf90927fa4862b772) Thanks [@tsevdos](https://github.com/tsevdos)! - add formatNumber function
+
 ## 0.13.0
 
 ### Minor Changes
