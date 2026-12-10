@@ -1,5 +1,11 @@
 # @tsevdos/el-utils
 
+## 0.15.0
+
+### Minor Changes
+
+- [#158](https://github.com/tsevdos/elUtils/pull/158) [`7d427a4`](https://github.com/tsevdos/elUtils/commit/7d427a4a49b497b05acbfb7471d12a239d2e2e69) Thanks [@tsevdos](https://github.com/tsevdos)! - fix ESM, CommonJS, and type exports
+
 ## 0.14.0
 
 ### Minor Changes
