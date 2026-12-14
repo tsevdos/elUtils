@@ -1,4 +1,4 @@
-import postalCodes from "./data/postal-codes.json";
+import postalCodes from "../data/postal-codes.json";
 
 /**
  * Returns all postal codes.

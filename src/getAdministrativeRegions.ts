@@ -1,6 +1,6 @@
 import type { AdministrativeRegionsOptions, Region, RegionWithoutUnits } from "./types";
-import administrativeRegionsEl from "./data/administrative-regions-el.json";
-import administrativeRegionsEn from "./data/administrative-regions-en.json";
+import administrativeRegionsEl from "../data/administrative-regions-el.json";
+import administrativeRegionsEn from "../data/administrative-regions-en.json";
 import { deepFreeze, immutableSnapshot } from "./helpers/immutable";
 
 export const MOUNT_ATHOS_REGION_ID = 14;
