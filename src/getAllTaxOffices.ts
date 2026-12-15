@@ -1,5 +1,5 @@
-import taxOfficesEl from "./data/taxOffices-el.json";
-import taxOfficesEn from "./data/taxOffices-en.json";
+import taxOfficesEl from "../data/taxOffices-el.json";
+import taxOfficesEn from "../data/taxOffices-en.json";
 import type { Locale, TaxOffice } from "./types";
 import { immutableSnapshot } from "./helpers/immutable";
 

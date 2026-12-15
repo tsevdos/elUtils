@@ -2,7 +2,7 @@ import { getAdministrativeRegionById } from "./getAdministrativeRegionById";
 import { getAdministrativeUnitById } from "./getAdministrativeUnitById";
 import { getPrefectureById } from "./getPrefectureById";
 import type { Locale, Prefecture, RegionWithoutUnits, UnitWithoutMunicipalities } from "./types";
-import postalCodes from "./data/postal-codes.json";
+import postalCodes from "../data/postal-codes.json";
 
 type FindByPostalCodeOptions = {
   locale: Locale;

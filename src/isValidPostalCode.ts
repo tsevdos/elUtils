@@ -1,4 +1,4 @@
-import postalCodesJson from "./data/postal-codes.json";
+import postalCodesJson from "../data/postal-codes.json";
 import { type PostalCode } from "./types";
 
 const postalCodesData = postalCodesJson as PostalCode[];

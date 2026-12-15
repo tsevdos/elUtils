@@ -1,5 +1,5 @@
-import citiesEl from "./data/cities-el.json";
-import citiesEn from "./data/cities-en.json";
+import citiesEl from "../data/cities-el.json";
+import citiesEn from "../data/cities-en.json";
 import { type Locale, type City } from "./types";
 import { immutableSnapshot } from "./helpers/immutable";
 

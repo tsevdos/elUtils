@@ -1,5 +1,5 @@
-import geographicRegionsEl from "./data/geographic-regions-el.json";
-import geographicRegionsEn from "./data/geographic-regions-en.json";
+import geographicRegionsEl from "../data/geographic-regions-el.json";
+import geographicRegionsEn from "../data/geographic-regions-en.json";
 import { type Locale, type GeographicRegion } from "./types";
 import { immutableSnapshot } from "./helpers/immutable";
 

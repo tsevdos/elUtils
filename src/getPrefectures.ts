@@ -1,5 +1,5 @@
-import prefecturesEl from "./data/prefectures-el.json";
-import prefecturesEn from "./data/prefectures-en.json";
+import prefecturesEl from "../data/prefectures-el.json";
+import prefecturesEn from "../data/prefectures-en.json";
 import { MOUNT_ATHOS_PREFECTURE_ID } from "./constants";
 import { type Locale, type Prefecture } from "./types";
 import { deepFreeze, immutableSnapshot } from "./helpers/immutable";
