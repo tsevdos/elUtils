@@ -65,9 +65,53 @@ describe("getHolidays", () => {
     expect(holidays).toEqual(expectedHolidays);
   });
 
-  // Add more tests
-  // Additional tests can be designed to cover edge cases, such as:
-  // - Leap years
-  // - Years where Labor Day coincides with Easter or falls on a weekend
-  // - Future or past years with different holiday dates
+  // Movable holiday dates checked against published Orthodox Easter dates
+  it.each([
+    [
+      "1960",
+      "leap year where Clean Monday falls on February 29",
+      ["1960-02-29", "1960-04-15", "1960-04-18", "1960-06-06"],
+    ],
+    ["2010", "earliest possible Easter (April 4)", ["2010-02-15", "2010-04-02", "2010-04-05", "2010-05-24"]],
+    ["1983", "latest possible Easter (May 8)", ["1983-03-21", "1983-05-06", "1983-05-09", "1983-06-27"]],
+    ["1900", "past century year that is not a leap year", ["1900-03-05", "1900-04-20", "1900-04-23", "1900-06-11"]],
+    [
+      "2100",
+      "future century year where the Julian calendar offset grows",
+      ["2100-03-15", "2100-04-30", "2100-05-03", "2100-06-21"],
+    ],
+  ])(
+    "returns correct movable holidays for %s (%s)",
+    (year, _description, [cleanMonday, goodFriday, easterMonday, pentecost]) => {
+      const holidays = getHolidays(year, { locale: "en" });
+
+      expect(holidays).toEqual(
+        expect.arrayContaining([
+          { date: cleanMonday, name: "Clean Monday" },
+          { date: goodFriday, name: "Good Friday" },
+          { date: easterMonday, name: "Easter Monday" },
+          { date: pentecost, name: "Pentecost" },
+        ]),
+      );
+    },
+  );
+
+  it("keeps Labour Day when it falls on Easter Sunday (2016)", () => {
+    const holidays = getHolidays("2016", { locale: "en" });
+
+    expect(holidays.filter(({ date }) => date.startsWith("2016-05-0"))).toEqual([
+      { date: "2016-05-01", name: "Labour Day" },
+      { date: "2016-05-02", name: "Easter Monday" },
+    ]);
+  });
+
+  it("returns both Labour Day and Easter Monday when they share a date (2000)", () => {
+    const holidays = getHolidays("2000", { locale: "en" });
+
+    expect(holidays).toHaveLength(12);
+    expect(holidays.filter(({ date }) => date === "2000-05-01")).toEqual([
+      { date: "2000-05-01", name: "Labour Day" },
+      { date: "2000-05-01", name: "Easter Monday" },
+    ]);
+  });
 });
