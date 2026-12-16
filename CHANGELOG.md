@@ -1,5 +1,15 @@
 # @tsevdos/el-utils
 
+## 0.16.0
+
+### Minor Changes
+
+- [#160](https://github.com/tsevdos/elUtils/pull/160) [`8688f16`](https://github.com/tsevdos/elUtils/commit/8688f16a380e70e89b5fb4dfb73bc27c3a85520b) Thanks [@tsevdos](https://github.com/tsevdos)! - moved all JSON files from src to data directory
+
+### Patch Changes
+
+- [#162](https://github.com/tsevdos/elUtils/pull/162) [`6c45bd7`](https://github.com/tsevdos/elUtils/commit/6c45bd7bf56947f6788fad0a31e0abd492f7ccb0) Thanks [@dhiyafaris](https://github.com/dhiyafaris)! - add edge case tests for getHolidays function
+
 ## 0.15.0
 
 ### Minor Changes
